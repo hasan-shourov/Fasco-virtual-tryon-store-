@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-volkhov: "Volkhov", serif;
+  --font-jost: "Jost", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-digital: "Digital Numbers", monospace;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-inter: "Inter", sans-serif;
+
+  --color-primary: #000000;
+  --color-white: #ffffff;
+  --color-darkgray: #484848;
+  --color-mediumgray: #8a8a8a;
+  --color-mailgray: #666666;
+  --color-lightgray: #f8f8f8;
+  --color-hairline: #f1f1f1;
+  --color-accent: #da3f3f;
+  --color-accent-red: #ef2d2d;
+  --color-pink: #ffd1dc;
+  --color-blue: #8db4d2;
+  --color-softred: #fdeeee;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-lightgray: #17171b;
+  --color-hairline: #2a2a31;
+  --color-darkgray: #c9c9cf;
+  --color-mediumgray: #9d9da6;
+  --color-mailgray: #a0a0a8;
+}
+
+html {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.dark):not(.light) {
+    color-scheme: light;
+  }
+}
+
+.dark body {
+  background: #0d0d0f;
+  color: #e9e9ee;
+}
+
+.dark .btn-outline {
+  border-color: #c9c9cf;
+  color: #c9c9cf;
+}
+.dark .btn-outline:hover {
+  background: #c9c9cf;
+  color: #0d0d0f;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-jost);
+    color: var(--color-primary);
+    background: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-volkhov);
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer utilities {
+  .font-volkhov {
+    font-family: var(--font-volkhov);
+  }
+  .font-jost {
+    font-family: var(--font-jost);
+  }
+  .font-poppins {
+    font-family: var(--font-poppins);
+  }
+  .font-digital {
+    font-family: var(--font-digital);
+  }
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+  .font-inter {
+    font-family: var(--font-inter);
+  }
+
+  .container-x {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding-left: clamp(1rem, 4vw, 5rem);
+    padding-right: clamp(1rem, 4vw, 5rem);
+  }
+
+  .btn-dark {
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-poppins);
+    transition: opacity 0.3s ease;
+  }
+  .btn-dark:hover {
+    opacity: 0.85;
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .btn-outline:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes fasco-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee {
+  animation: fasco-marquee 22s linear infinite;
+  will-change: transform;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+  cursor: pointer;
+}
